@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Studio Belle — Clínica de estética e cuidados com a beleza.">
+<title>Studio Belle | Estética & Beleza</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #171513;
+  --dark: #24201d;
+  --gold: #b89b72;
+  --cream: #f7f3ed;
+  --white: #fff;
+  --gray: #77716b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--black);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(23,21,19,.96);
+  backdrop-filter: blur(12px);
+  color: white;
+}
+
+.nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  font-size: 13px;
+  color: #e5dfd7;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.nav-button, .button {
+  display: inline-block;
+  padding: 14px 23px;
+  background: var(--gold);
+  color: #171513;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .5px;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-button:hover, .button:hover {
+  background: #d0b28b;
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 660px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(15,13,12,.92), rgba(15,13,12,.35)),
+    url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.hero-content {
+  max-width: 650px;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 76px);
+  line-height: 1.08;
+  margin: 22px 0;
+  font-weight: 500;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 490px;
+  color: #e2ddd6;
+  line-height: 1.9;
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.button-outline {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.65);
+  padding: 14px 23px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.button-outline:hover {
+  background: white;
+  color: var(--black);
+}
+
+.stats {
+  background: var(--black);
+  color: white;
+  padding: 35px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  text-align: center;
+  gap: 20px;
+}
+
+.stat strong {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.stat p {
+  color: #aaa29a;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: white;
+  overflow: hidden;
+  transition: .35s;
+  border: 1px solid #eee7df;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0,0,0,.08);
+}
+
+.service-card img {
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+}
+
+.service-info {
+  padding: 26px;
+}
+
+.service-info small {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.service-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+.service-info p {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 70px;
+}
+
+.service-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  border-top: 1px solid #eee7df;
+  padding-top: 18px;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.service-bottom a {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.about {
+  background: white;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+.about-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 45px;
+  font-weight: 500;
+  margin: 18px 0;
+  line-height: 1.2;
+}
+
+.about-content p {
+  color: var(--gray);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 25px 0 30px;
+}
+
+.feature {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feature span {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.banner {
+  padding: 85px 20px;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(rgba(20,17,15,.78),rgba(20,17,15,.78)),
+    url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+
+.banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px,5vw,52px);
+  font-weight: 500;
+  margin: 15px auto;
+  max-width: 700px;
+}
+
+.banner p {
+  color: #e4ded6;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  transition: .3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.02);
+}
+
+.testimonials {
+  background: white;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.testimonial {
+  padding: 30px;
+  background: var(--cream);
+  border: 1px solid #eee7df;
+}
+
+.stars {
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.testimonial p {
+  color: #625d57;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.testimonial h4 {
+  margin-top: 22px;
+  font-size: 13px;
+}
+
+.testimonial small {
+  color: var(--gray);
+  font-size: 11px;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: auto;
+}
+
+details {
+  border-bottom: 1px solid #ded6cc;
+  padding: 22px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+details p {
+  padding-top: 15px;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact {
+  background: var(--black);
+  color: white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  margin: 18px 0;
+}
+
+.contact p {
+  color: #aaa29a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.contact-info {
+  margin-top: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.contact-info div strong {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.contact-info div span {
+  color: #ddd5cc;
+  font-size: 13px;
+}
+
+.contact-box {
+  background: #24201d;
+  padding: 35px;
+  border: 1px solid #494039;
+}
+
+.contact-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.contact-box p {
+  margin-bottom: 25px;
+}
+
+.contact-box a {
+  display: block;
+  text-align: center;
+}
+
+footer {
+  background: #100f0e;
+  color: #aaa29a;
+  padding: 28px 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+.disclaimer {
+  font-size: 10px;
+  color: #aaa29a;
+  text-align: center;
+  padding: 12px;
+  background: #eae3d9;
+}
+
+@media(max-width:850px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--black);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .services-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media(max-width:580px) {
+  section {
+    padding: 70px 0;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .services-grid,
+  .testimonial-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid img {
+    height: 300px;
+  }
+
+  .about-image img {
+    height: 350px;
+  }
+
+  .about-content h2,
+  .contact h2 {
+    font-size: 36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">STUDIO <span>BELLE.</span></a>
+
+    <nav id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a class="nav-button" href="#contato">AGENDAR HORÁRIO</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">STUDIO BELLE · ESTÉTICA & BELEZA</span>
+      <h1>Seu momento de <span>cuidado</span> começa aqui.</h1>
+      <p>Um espaço pensado para proporcionar experiências de beleza, bem-estar e autocuidado com atenção a cada detalhe.</p>
+      <div class="hero-actions">
+        <a href="#servicos" class="button">CONHEÇA OS SERVIÇOS</a>
+        <a href="#contato" class="button-outline">FALE CONOSCO</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat">
+      <strong>01</strong>
+      <p>Cuidado em cada detalhe</p>
+    </div>
+    <div class="stat">
+      <strong>100%</strong>
+      <p>Atenção e acolhimento</p>
+    </div>
+    <div class="stat">
+      <strong>+</strong>
+      <p>Experiência personalizada</p>
+    </div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">NOSSO ESPAÇO</span>
+      <h2>Conheça nossos serviços</h2>
+      <p>Descubra opções de cuidados estéticos pensadas para diferentes necessidades e momentos.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Tratamento facial">
+        <div class="service-info">
+          <small>Cuidados faciais</small>
+          <h3>Limpeza de pele</h3>
+          <p>Um cuidado facial para auxiliar na limpeza e na sensação de frescor da pele.</p>
+          <div class="service-bottom">
+            <span class="price">R$ 120,00</span>
+            <a href="#contato">Consultar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" alt="Cuidados com a pele">
+        <div class="service-info">
+          <small>Autocuidado</small>
+          <h3>Hidratação facial</h3>
+          <p>Uma experiência de cuidado voltada à hidratação e ao conforto da pele.</p>
+          <div class="service-bottom">
+            <span class="price">R$ 95,00</span>
+            <a href="#contato">Consultar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80" alt="Massagem relaxante">
+        <div class="service-info">
+          <small>Bem-estar</small>
+          <h3>Massagem relaxante</h3>
+          <p>Um momento dedicado ao relaxamento e à sensação de tranquilidade.</p>
+          <div class="service-bottom">
+            <span class="price">R$ 150,00</span>
+            <a href="#contato">Consultar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Design de sobrancelhas">
+        <div class="service-info">
+          <small>Beleza</small>
+          <h3>Design de sobrancelhas</h3>
+          <p>Modelagem personalizada, respeitando as características de cada pessoa.</p>
+          <div class="service-bottom">
+            <span class="price">R$ 55,00</span>
+            <a href="#contato">Consultar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Tratamento corporal">
+        <div class="service-info">
+          <small>Cuidados corporais</small>
+          <h3>Hidratação corporal</h3>
+          <p>Um ritual de cuidado para deixar a pele com sensação agradável e macia.</p>
+          <div class="service-bottom">
+            <span class="price">R$ 110,00</span>
+            <a href="#contato">Consultar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Experiência de spa">
+        <div class="service-info">
+          <small>Experiência especial</small>
+          <h3>Dia de autocuidado</h3>
+          <p>Uma experiência demonstrativa que reúne momentos de cuidado e relaxamento.</p>
+          <div class="service-bottom">
+            <span class="price">R$ 190,00</span>
+            <a href="#contato">Consultar →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=85" alt="Ambiente de estética">
+    </div>
+
+    <div class="about-content">
+      <span class="eyebrow">SOBRE O STUDIO</span>
+      <h2>Beleza também é cuidar de você.</h2>
+      <p>O Studio Belle é uma marca fictícia criada para apresentar uma experiência digital elegante para clínicas e espaços de estética.</p>
+      <p>A proposta é oferecer uma comunicação clara, um ambiente acolhedor e informações organizadas para facilitar a experiência de quem visita o site.</p>
+
+      <div class="features">
+        <div class="feature"><span>✦</span> Atendimento acolhedor</div>
+        <div class="feature"><span>✦</span> Experiência personalizada</div>
+        <div class="feature"><span>✦</span> Ambiente elegante</div>
+        <div class="feature"><span>✦</span> Atenção aos detalhes</div>
+      </div>
+
+      <a href="#contato" class="button">ENTRE EM CONTATO</a>
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <span class="eyebrow">SEU MOMENTO ESPECIAL</span>
+  <h2>Reserve um tempo para cuidar de você.</h2>
+  <p>Conheça nossas opções de serviços e escolha sua experiência.</p>
+  <a href="#contato" class="button">QUERO AGENDAR</a>
+</section>
+
+<section id="galeria">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">NOSSO AMBIENTE</span>
+      <h2>Um espaço de inspiração</h2>
+      <p>Uma seleção visual que representa a proposta elegante e acolhedora do Studio Belle.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Ambiente de spa">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Tratamento estético">
+      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Espaço de relaxamento">
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">EXPERIÊNCIA</span>
+      <h2>O cuidado está nos detalhes</h2>
+      <p>Exemplos ilustrativos de como depoimentos poderiam aparecer no site.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <article class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>“Um ambiente agradável e uma experiência pensada para transmitir tranquilidade.”</p>
+        <h4>Cliente demonstrativa</h4>
+        <small>Depoimento fictício</small>
+      </article>
+
+      <article class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>“Gostei da proposta de atendimento e da atenção aos pequenos detalhes.”</p>
+        <h4>Cliente demonstrativa</h4>
+        <small>Depoimento fictício</small>
+      </article>
+
+      <article class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>“Uma experiência de autocuidado com uma apresentação muito acolhedora.”</p>
+        <h4>Cliente demonstrativa</h4>
+        <small>Depoimento fictício</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">DÚVIDAS FREQUENTES</span>
+      <h2>Vamos esclarecer?</h2>
+      <p>Informações para facilitar sua experiência.</p>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>Como posso agendar um atendimento?</summary>
+        <p>Você pode entrar em contato pelo botão de agendamento para consultar horários disponíveis.</p>
+      </details>
+
+      <details>
+        <summary>Os serviços precisam de agendamento?</summary>
+        <p>O ideal é consultar a disponibilidade antes de comparecer.</p>
+      </details>
+
+      <details>
+        <summary>Os preços apresentados são definitivos?</summary>
+        <p>Não. Os valores deste site são demonstrativos e precisam ser confirmados diretamente com a clínica.</p>
+      </details>
+
+      <details>
+        <summary>Como saber qual serviço é adequado?</summary>
+        <p>Converse com um profissional qualificado para entender as opções e os cuidados indicados para você.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow">FALE CONOSCO</span>
+      <h2>Seu próximo momento de cuidado começa com uma conversa.</h2>
+      <p>Entre em contato para conhecer os serviços e consultar informações sobre agendamentos.</p>
+
+      <div class="contact-info">
+        <div>
+          <strong>ATENDIMENTO</strong>
+          <span>Segunda a sábado · Horário a consultar</span>
+        </div>
+        <div>
+          <strong>LOCALIZAÇÃO</strong>
+          <span>Endereço demonstrativo · Brasil</span>
+        </div>
+        <div>
+          <strong>CONTATO</strong>
+          <span>Informações fictícias para demonstração</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h3>Vamos conversar?</h3>
+      <p>Entre em contato para conhecer melhor a proposta do Studio Belle.</p>
+      <a href="https://wa.me/5500000000000" class="button" target="_blank" rel="noopener noreferrer">
+        FALAR PELO WHATSAPP
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="disclaimer">
+  PROJETO DEMONSTRATIVO — Studio Belle é uma marca fictícia. Serviços, preços, depoimentos, endereço e contato são ilustrativos.
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <strong>STUDIO BELLE</strong> · Projeto demonstrativo desenvolvido por Ferreira Soluções.</p>
+  </div>
+</footer>
+
+<script>
+const menu = document.getElementById('menu');
+const toggle = document.getElementById('menuToggle');
+
+toggle.addEventListener('click', () => {
+  menu.classList.toggle('active');
+  toggle.textContent = menu.classList.contains('active') ? '×' : '☰';
+});
+
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.classList.remove('active');
+    toggle.textContent = '☰';
+  });
+});
+</script>
+
+</body>
+</html>
+
