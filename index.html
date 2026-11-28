@@ -4,8 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Studio Belle — Clínica de estética e cuidados com a beleza.">
+<meta name="theme-color" content="#171513">
+<meta name="description" content="Studio Belle — Estética, beleza e bem-estar.">
 <title>Studio Belle | Estética & Beleza</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,915 +16,992 @@
 
 <style>
 :root {
-  --black: #171513;
-  --dark: #24201d;
-  --gold: #b89b72;
-  --cream: #f7f3ed;
-  --white: #fff;
-  --gray: #77716b;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--black);
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font-family: inherit;
-}
-
-.container {
-  width: min(1150px, 90%);
-  margin: auto;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(23,21,19,.96);
-  backdrop-filter: blur(12px);
-  color: white;
-}
-
-.nav {
-  height: 82px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-nav a {
-  font-size: 13px;
-  color: #e5dfd7;
-  transition: .3s;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.nav-button, .button {
-  display: inline-block;
-  padding: 14px 23px;
-  background: var(--gold);
-  color: #171513;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: .5px;
-  border: none;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.nav-button:hover, .button:hover {
-  background: #d0b28b;
-  transform: translateY(-2px);
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 27px;
-  cursor: pointer;
-}
-
-.hero {
-  min-height: 660px;
-  display: flex;
-  align-items: center;
-  color: white;
-  background:
-    linear-gradient(90deg, rgba(15,13,12,.92), rgba(15,13,12,.35)),
-    url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
-
-.hero-content {
-  max-width: 650px;
-  padding: 90px 0;
-}
-
-.eyebrow {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 7vw, 76px);
-  line-height: 1.08;
-  margin: 22px 0;
-  font-weight: 500;
-}
-
-.hero h1 span {
-  color: var(--gold);
-}
-
-.hero p {
-  max-width: 490px;
-  color: #e2ddd6;
-  line-height: 1.9;
-  margin-bottom: 32px;
-  font-size: 15px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.button-outline {
-  display: inline-block;
-  border: 1px solid rgba(255,255,255,.65);
-  padding: 14px 23px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.button-outline:hover {
-  background: white;
-  color: var(--black);
-}
-
-.stats {
-  background: var(--black);
-  color: white;
-  padding: 35px 0;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  text-align: center;
-  gap: 20px;
-}
-
-.stat strong {
-  font-family: 'Playfair Display', serif;
-  color: var(--gold);
-  font-size: 32px;
-}
-
-.stat p {
-  color: #aaa29a;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-section {
-  padding: 100px 0;
-}
-
-.section-heading {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 50px;
-}
-
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 500;
-  margin: 15px 0;
-}
-
-.section-heading p {
-  color: var(--gray);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 24px;
-}
-
-.service-card {
-  background: white;
-  overflow: hidden;
-  transition: .35s;
-  border: 1px solid #eee7df;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 45px rgba(0,0,0,.08);
-}
-
-.service-card img {
-  width: 100%;
-  height: 225px;
-  object-fit: cover;
-}
-
-.service-info {
-  padding: 26px;
-}
-
-.service-info small {
-  color: var(--gold);
-  letter-spacing: 2px;
-  font-size: 10px;
-  text-transform: uppercase;
-}
-
-.service-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  margin: 10px 0;
-}
-
-.service-info p {
-  color: var(--gray);
-  font-size: 13px;
-  line-height: 1.8;
-  min-height: 70px;
-}
-
-.service-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-  border-top: 1px solid #eee7df;
-  padding-top: 18px;
-}
-
-.price {
-  font-weight: 700;
-  color: var(--gold);
-  font-size: 17px;
-}
-
-.service-bottom a {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.about {
-  background: white;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.about-image {
-  position: relative;
-}
-
-.about-image img {
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-}
-
-.about-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 45px;
-  font-weight: 500;
-  margin: 18px 0;
-  line-height: 1.2;
-}
-
-.about-content p {
-  color: var(--gray);
-  line-height: 1.9;
-  font-size: 14px;
-  margin-bottom: 18px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin: 25px 0 30px;
-}
-
-.feature {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.feature span {
-  color: var(--gold);
-  margin-right: 8px;
-}
-
-.banner {
-  padding: 85px 20px;
-  text-align: center;
-  color: white;
-  background:
-    linear-gradient(rgba(20,17,15,.78),rgba(20,17,15,.78)),
-    url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85') center/cover;
-}
-
-.banner h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px,5vw,52px);
-  font-weight: 500;
-  margin: 15px auto;
-  max-width: 700px;
-}
-
-.banner p {
-  color: #e4ded6;
-  font-size: 14px;
-  margin-bottom: 28px;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  transition: .3s;
-}
-
-.gallery-grid img:hover {
-  transform: scale(1.02);
-}
-
-.testimonials {
-  background: white;
-}
-
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-}
-
-.testimonial {
-  padding: 30px;
-  background: var(--cream);
-  border: 1px solid #eee7df;
-}
-
-.stars {
-  color: var(--gold);
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-
-.testimonial p {
-  color: #625d57;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.testimonial h4 {
-  margin-top: 22px;
-  font-size: 13px;
-}
-
-.testimonial small {
-  color: var(--gray);
-  font-size: 11px;
-}
-
-.faq-list {
-  max-width: 800px;
-  margin: auto;
-}
-
-details {
-  border-bottom: 1px solid #ded6cc;
-  padding: 22px 0;
-}
-
-summary {
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-details p {
-  padding-top: 15px;
-  color: var(--gray);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.contact {
-  background: var(--black);
-  color: white;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.contact h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 48px;
-  font-weight: 500;
-  margin: 18px 0;
-}
-
-.contact p {
-  color: #aaa29a;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.contact-info {
-  margin-top: 28px;
-  display: grid;
-  gap: 18px;
-}
-
-.contact-info div strong {
-  display: block;
-  color: var(--gold);
-  font-size: 12px;
-  margin-bottom: 5px;
-}
-
-.contact-info div span {
-  color: #ddd5cc;
-  font-size: 13px;
-}
-
-.contact-box {
-  background: #24201d;
-  padding: 35px;
-  border: 1px solid #494039;
-}
-
-.contact-box h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-.contact-box p {
-  margin-bottom: 25px;
-}
-
-.contact-box a {
-  display: block;
-  text-align: center;
-}
-
-footer {
-  background: #100f0e;
-  color: #aaa29a;
-  padding: 28px 0;
-  text-align: center;
-  font-size: 11px;
-}
-
-footer strong {
-  color: var(--gold);
-}
-
-.disclaimer {
-  font-size: 10px;
-  color: #aaa29a;
-  text-align: center;
-  padding: 12px;
-  background: #eae3d9;
-}
-
-@media(max-width:850px) {
-  nav {
-    display: none;
-    position: absolute;
-    top: 82px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: var(--black);
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  nav.active {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-button {
-    display: none;
-  }
-
-  .services-grid,
-  .testimonial-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .about-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-}
-
-@media(max-width:580px) {
-  section {
-    padding: 70px 0;
-  }
-
-  .hero {
-    min-height: 570px;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .services-grid,
-  .testimonial-grid,
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid img {
-    height: 300px;
-  }
-
-  .about-image img {
-    height: 350px;
-  }
-
-  .about-content h2,
-  .contact h2 {
-    font-size: 36px;
-  }
+  --black:#171513;
+  --dark:#24201d;
+  --gold:#b89b72;
+  --cream:#f7f3ed;
+  --white:#fff;
+  --gray:#77716b;
+  --border:#e8dfd4;
+  --success:#28794b;
+  --danger:#b63c3c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--cream);color:var(--black)}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,91%);margin:auto}
+.header{background:var(--black);color:white;position:sticky;top:0;z-index:20}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:26px 'Playfair Display',Georgia,serif;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:13px;color:#ddd}
+.nav-links a:hover{color:var(--gold)}
+.menu-button{display:none;background:none;border:0;color:white;font-size:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;background:var(--gold);color:var(--black);border:1px solid var(--gold);font-size:12px;font-weight:700;letter-spacing:.6px;transition:.2s}
+.btn:hover{background:#d0b58e;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold)}
+.btn-dark{background:var(--black);border-color:var(--black);color:white}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:white}
+.btn-small{padding:9px 13px;font-size:11px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.hero{min-height:620px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(15,13,12,.9),rgba(15,13,12,.25)),url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:720px;padding:100px 0}
+.hero h1{font:clamp(45px,7vw,78px)/1.08 'Playfair Display',Georgia,serif;margin:22px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:520px;color:#e3ded8;line-height:1.9;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.highlights{background:var(--black);color:white;padding:32px 0}
+.highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.highlight-grid strong{display:block;color:var(--gold);font:32px 'Playfair Display',serif}
+.highlight-grid span{display:block;font-size:12px;color:#ccc;margin-top:7px}
+.section{padding:90px 0}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 42px}
+.section-heading h2,.about h2,.contact-strip h2{font:clamp(32px,5vw,48px) 'Playfair Display',Georgia,serif;margin:14px 0}
+.section-heading p{font-size:14px;line-height:1.8;color:var(--gray)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{background:white;border:1px solid var(--border);overflow:hidden;transition:.25s}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #00000012}
+.service-card img{width:100%;height:220px;object-fit:cover}
+.service-body{padding:24px}
+.service-body small{color:var(--gold);letter-spacing:2px;font-weight:700}
+.service-body h3{font:24px 'Playfair Display',serif;margin:10px 0}
+.service-body p{font-size:13px;color:var(--gray);line-height:1.7;min-height:44px}
+.service-price{font-weight:700;margin:14px 0}
+.about{background:white}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-grid img{width:100%;height:450px;object-fit:cover}
+.about p{color:var(--gray);font-size:14px;line-height:1.9;margin:15px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery-grid img{width:100%;height:260px;object-fit:cover}
+.booking{background:#eee7de}
+.booking-box{max-width:680px;margin:auto;padding:35px;background:white;box-shadow:0 12px 40px #0000000c}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+.field input,.field select,.field textarea,.admin-card input,.admin-card select{width:100%;padding:13px;border:1px solid var(--border);background:white;outline:none;min-height:46px;color:var(--black)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.form-note{font-size:12px;line-height:1.6;color:var(--gray);margin-top:14px}
+.message{font-size:13px;margin:13px 0;line-height:1.6}
+.message.error{color:var(--danger)}
+.message.success{color:var(--success)}
+.contact-strip{background:var(--black);color:white;text-align:center;padding:75px 20px}
+.contact-strip h2{max-width:700px;margin:16px auto 25px}
+footer{background:#100f0e;color:#aaa;text-align:center;padding:30px 0}
+footer p{font-size:11px;margin-top:12px}
+.disclaimer{color:#777;font-size:10px;margin-top:18px}
+.admin-area{background:#f0ebe4;min-height:100vh;padding-bottom:60px}
+.admin-top{background:var(--black);color:white;padding:20px 0}
+.admin-top-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.admin-wrap{width:min(1100px,92%);margin:35px auto}
+.login-box{max-width:430px;margin:70px auto;background:white;padding:35px;border:1px solid var(--border)}
+.login-box h1{font:34px 'Playfair Display',serif;margin:15px 0}
+.login-box p{font-size:13px;color:var(--gray);margin-bottom:20px}
+.admin-dashboard h1{font:38px 'Playfair Display',serif}
+.admin-dashboard>p{color:var(--gray);font-size:13px;margin:8px 0 25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat,.admin-card{background:white;border:1px solid var(--border);padding:23px}
+.stat span{font-size:12px;color:var(--gray)}
+.stat strong{display:block;font:35px 'Playfair Display',serif;margin-top:10px}
+.admin-card{margin:20px 0}
+.admin-card h2{font:25px 'Playfair Display',serif;margin-bottom:18px}
+.admin-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.admin-form .full{grid-column:1/-1}
+.appointment{border:1px solid var(--border);padding:16px;margin:10px 0;background:#fff;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.appointment p{font-size:12px;color:var(--gray);margin-top:5px}
+.appointment-actions{display:flex;gap:7px;flex-wrap:wrap}
+.status{font-size:10px;font-weight:700;text-transform:uppercase;padding:5px 8px;background:#eee}
+.status.confirmed{color:var(--success);background:#e6f3e9}
+.status.cancelled{color:var(--danger);background:#f8e8e8}
+.status.completed{color:#67528c;background:#eee9f7}
+.empty{color:var(--gray);font-size:13px;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ .menu-button{display:block}
+ .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--black);padding:22px 5%;flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}
+ .nav>.btn{display:none}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:580px){
+ .section{padding:65px 0}
+ .highlight-grid,.service-grid,.gallery-grid,.stats{grid-template-columns:1fr}
+ .hero{min-height:540px}
+ .hero h1{font-size:48px}
+ .booking-box,.login-box{padding:22px}
+ .admin-form{grid-template-columns:1fr}
+ .admin-form .full{grid-column:auto}
+ .admin-top-inner{align-items:flex-start;flex-direction:column}
+ .about-grid img{height:320px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<!-- SITE PÚBLICO -->
+<div id="publicSite">
+
+<header class="header">
   <div class="container nav">
     <a href="#inicio" class="logo">STUDIO <span>BELLE.</span></a>
-
-    <nav id="menu">
+    <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+    <nav class="nav-links" id="navLinks">
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Sobre</a>
       <a href="#galeria">Galeria</a>
-      <a href="#contato">Contato</a>
+      <a href="#agendamento">Agendamento</a>
     </nav>
-
-    <a class="nav-button" href="#contato">AGENDAR HORÁRIO</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <a href="#agendamento" class="btn">AGENDAR HORÁRIO</a>
   </div>
 </header>
 
-<main>
 <section class="hero" id="inicio">
-  <div class="container">
-    <div class="hero-content">
-      <span class="eyebrow">STUDIO BELLE · ESTÉTICA & BELEZA</span>
-      <h1>Seu momento de <span>cuidado</span> começa aqui.</h1>
-      <p>Um espaço pensado para proporcionar experiências de beleza, bem-estar e autocuidado com atenção a cada detalhe.</p>
-      <div class="hero-actions">
-        <a href="#servicos" class="button">CONHEÇA OS SERVIÇOS</a>
-        <a href="#contato" class="button-outline">FALE CONOSCO</a>
-      </div>
+  <div class="container hero-content">
+    <span class="eyebrow">ESTÉTICA • BELEZA • BEM-ESTAR</span>
+    <h1>Seu momento de cuidado começa <span>aqui.</span></h1>
+    <p>Uma experiência especial de beleza, autocuidado e bem-estar, com atenção a cada detalhe.</p>
+    <div class="hero-actions">
+      <a href="#agendamento" class="btn">AGENDAR AGORA</a>
+      <a href="#servicos" class="btn btn-outline">CONHECER SERVIÇOS</a>
     </div>
   </div>
 </section>
 
-<div class="stats">
-  <div class="container stats-grid">
-    <div class="stat">
-      <strong>01</strong>
-      <p>Cuidado em cada detalhe</p>
-    </div>
-    <div class="stat">
-      <strong>100%</strong>
-      <p>Atenção e acolhimento</p>
-    </div>
-    <div class="stat">
-      <strong>+</strong>
-      <p>Experiência personalizada</p>
-    </div>
+<section class="highlights">
+  <div class="container highlight-grid">
+    <div><strong>01</strong><span>Cuidado personalizado</span></div>
+    <div><strong>02</strong><span>Experiência acolhedora</span></div>
+    <div><strong>03</strong><span>Seu momento especial</span></div>
   </div>
-</div>
+</section>
 
-<section id="servicos">
+<section class="section" id="servicos">
   <div class="container">
     <div class="section-heading">
-      <span class="eyebrow">NOSSO ESPAÇO</span>
-      <h2>Conheça nossos serviços</h2>
-      <p>Descubra opções de cuidados estéticos pensadas para diferentes necessidades e momentos.</p>
+      <span class="eyebrow">NOSSOS SERVIÇOS</span>
+      <h2>Conheça nossas experiências</h2>
+      <p>Escolha o cuidado que deseja conhecer e reserve seu horário.</p>
     </div>
-
-    <div class="services-grid">
-      <article class="service-card">
-        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Tratamento facial">
-        <div class="service-info">
-          <small>Cuidados faciais</small>
-          <h3>Limpeza de pele</h3>
-          <p>Um cuidado facial para auxiliar na limpeza e na sensação de frescor da pele.</p>
-          <div class="service-bottom">
-            <span class="price">R$ 120,00</span>
-            <a href="#contato">Consultar →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-card">
-        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" alt="Cuidados com a pele">
-        <div class="service-info">
-          <small>Autocuidado</small>
-          <h3>Hidratação facial</h3>
-          <p>Uma experiência de cuidado voltada à hidratação e ao conforto da pele.</p>
-          <div class="service-bottom">
-            <span class="price">R$ 95,00</span>
-            <a href="#contato">Consultar →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-card">
-        <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80" alt="Massagem relaxante">
-        <div class="service-info">
-          <small>Bem-estar</small>
-          <h3>Massagem relaxante</h3>
-          <p>Um momento dedicado ao relaxamento e à sensação de tranquilidade.</p>
-          <div class="service-bottom">
-            <span class="price">R$ 150,00</span>
-            <a href="#contato">Consultar →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-card">
-        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Design de sobrancelhas">
-        <div class="service-info">
-          <small>Beleza</small>
-          <h3>Design de sobrancelhas</h3>
-          <p>Modelagem personalizada, respeitando as características de cada pessoa.</p>
-          <div class="service-bottom">
-            <span class="price">R$ 55,00</span>
-            <a href="#contato">Consultar →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-card">
-        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Tratamento corporal">
-        <div class="service-info">
-          <small>Cuidados corporais</small>
-          <h3>Hidratação corporal</h3>
-          <p>Um ritual de cuidado para deixar a pele com sensação agradável e macia.</p>
-          <div class="service-bottom">
-            <span class="price">R$ 110,00</span>
-            <a href="#contato">Consultar →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-card">
-        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Experiência de spa">
-        <div class="service-info">
-          <small>Experiência especial</small>
-          <h3>Dia de autocuidado</h3>
-          <p>Uma experiência demonstrativa que reúne momentos de cuidado e relaxamento.</p>
-          <div class="service-bottom">
-            <span class="price">R$ 190,00</span>
-            <a href="#contato">Consultar →</a>
-          </div>
-        </div>
-      </article>
+    <div class="service-grid" id="serviceCards">
+      <p class="empty">Carregando serviços...</p>
     </div>
   </div>
 </section>
 
-<section class="about" id="sobre">
+<section class="section about" id="sobre">
   <div class="container about-grid">
-    <div class="about-image">
-      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=85" alt="Ambiente de estética">
-    </div>
-
-    <div class="about-content">
+    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=85" alt="Ambiente de estética">
+    <div>
       <span class="eyebrow">SOBRE O STUDIO</span>
       <h2>Beleza também é cuidar de você.</h2>
-      <p>O Studio Belle é uma marca fictícia criada para apresentar uma experiência digital elegante para clínicas e espaços de estética.</p>
-      <p>A proposta é oferecer uma comunicação clara, um ambiente acolhedor e informações organizadas para facilitar a experiência de quem visita o site.</p>
-
-      <div class="features">
-        <div class="feature"><span>✦</span> Atendimento acolhedor</div>
-        <div class="feature"><span>✦</span> Experiência personalizada</div>
-        <div class="feature"><span>✦</span> Ambiente elegante</div>
-        <div class="feature"><span>✦</span> Atenção aos detalhes</div>
-      </div>
-
-      <a href="#contato" class="button">ENTRE EM CONTATO</a>
+      <p>O Studio Belle apresenta uma proposta de atendimento voltada à beleza, ao autocuidado e ao bem-estar.</p>
+      <p>Nosso espaço demonstrativo foi pensado para oferecer uma experiência digital elegante, com informações organizadas e agendamento simples.</p>
+      <a href="#agendamento" class="btn">RESERVAR UM HORÁRIO</a>
     </div>
   </div>
 </section>
 
-<section class="banner">
-  <span class="eyebrow">SEU MOMENTO ESPECIAL</span>
-  <h2>Reserve um tempo para cuidar de você.</h2>
-  <p>Conheça nossas opções de serviços e escolha sua experiência.</p>
-  <a href="#contato" class="button">QUERO AGENDAR</a>
-</section>
-
-<section id="galeria">
+<section class="section" id="galeria">
   <div class="container">
     <div class="section-heading">
-      <span class="eyebrow">NOSSO AMBIENTE</span>
+      <span class="eyebrow">GALERIA</span>
       <h2>Um espaço de inspiração</h2>
-      <p>Uma seleção visual que representa a proposta elegante e acolhedora do Studio Belle.</p>
     </div>
-
     <div class="gallery-grid">
-      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Ambiente de spa">
-      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Tratamento estético">
-      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Espaço de relaxamento">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85" alt="Ambiente de spa">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85" alt="Cuidado facial">
+      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=85" alt="Ambiente relaxante">
     </div>
   </div>
 </section>
 
-<section class="testimonials">
+<section class="section booking" id="agendamento">
   <div class="container">
     <div class="section-heading">
-      <span class="eyebrow">EXPERIÊNCIA</span>
-      <h2>O cuidado está nos detalhes</h2>
-      <p>Exemplos ilustrativos de como depoimentos poderiam aparecer no site.</p>
+      <span class="eyebrow">RESERVE SEU MOMENTO</span>
+      <h2>Agende seu horário</h2>
+      <p>Escolha o serviço, a data e um horário disponível.</p>
     </div>
 
-    <div class="testimonial-grid">
-      <article class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>“Um ambiente agradável e uma experiência pensada para transmitir tranquilidade.”</p>
-        <h4>Cliente demonstrativa</h4>
-        <small>Depoimento fictício</small>
-      </article>
-
-      <article class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>“Gostei da proposta de atendimento e da atenção aos pequenos detalhes.”</p>
-        <h4>Cliente demonstrativa</h4>
-        <small>Depoimento fictício</small>
-      </article>
-
-      <article class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>“Uma experiência de autocuidado com uma apresentação muito acolhedora.”</p>
-        <h4>Cliente demonstrativa</h4>
-        <small>Depoimento fictício</small>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-heading">
-      <span class="eyebrow">DÚVIDAS FREQUENTES</span>
-      <h2>Vamos esclarecer?</h2>
-      <p>Informações para facilitar sua experiência.</p>
-    </div>
-
-    <div class="faq-list">
-      <details>
-        <summary>Como posso agendar um atendimento?</summary>
-        <p>Você pode entrar em contato pelo botão de agendamento para consultar horários disponíveis.</p>
-      </details>
-
-      <details>
-        <summary>Os serviços precisam de agendamento?</summary>
-        <p>O ideal é consultar a disponibilidade antes de comparecer.</p>
-      </details>
-
-      <details>
-        <summary>Os preços apresentados são definitivos?</summary>
-        <p>Não. Os valores deste site são demonstrativos e precisam ser confirmados diretamente com a clínica.</p>
-      </details>
-
-      <details>
-        <summary>Como saber qual serviço é adequado?</summary>
-        <p>Converse com um profissional qualificado para entender as opções e os cuidados indicados para você.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contato">
-  <div class="container contact-grid">
-    <div>
-      <span class="eyebrow">FALE CONOSCO</span>
-      <h2>Seu próximo momento de cuidado começa com uma conversa.</h2>
-      <p>Entre em contato para conhecer os serviços e consultar informações sobre agendamentos.</p>
-
-      <div class="contact-info">
-        <div>
-          <strong>ATENDIMENTO</strong>
-          <span>Segunda a sábado · Horário a consultar</span>
-        </div>
-        <div>
-          <strong>LOCALIZAÇÃO</strong>
-          <span>Endereço demonstrativo · Brasil</span>
-        </div>
-        <div>
-          <strong>CONTATO</strong>
-          <span>Informações fictícias para demonstração</span>
-        </div>
+    <form class="booking-box" id="bookingForm">
+      <div class="field">
+        <label for="customerName">Seu nome</label>
+        <input id="customerName" maxlength="100" required autocomplete="name" placeholder="Digite seu nome">
       </div>
-    </div>
-
-    <div class="contact-box">
-      <h3>Vamos conversar?</h3>
-      <p>Entre em contato para conhecer melhor a proposta do Studio Belle.</p>
-      <a href="https://wa.me/5500000000000" class="button" target="_blank" rel="noopener noreferrer">
-        FALAR PELO WHATSAPP
-      </a>
-    </div>
+      <div class="field">
+        <label for="customerPhone">Telefone</label>
+        <input id="customerPhone" maxlength="20" required autocomplete="tel" placeholder="(00) 00000-0000">
+      </div>
+      <div class="field">
+        <label for="serviceSelect">Serviço desejado</label>
+        <select id="serviceSelect" required>
+          <option value="">Carregando serviços...</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bookingDate">Data desejada</label>
+        <input type="date" id="bookingDate" required>
+      </div>
+      <div class="field">
+        <label for="timeSelect">Horários disponíveis</label>
+        <select id="timeSelect" required disabled>
+          <option value="">Selecione o serviço e a data</option>
+        </select>
+      </div>
+      <button class="btn btn-dark" id="bookingButton" type="submit" style="width:100%">CONFIRMAR AGENDAMENTO</button>
+      <p id="bookingMessage" class="message" role="status"></p>
+      <p class="form-note">O agendamento será confirmado automaticamente quando o banco de dados validar a disponibilidade do horário.</p>
+    </form>
   </div>
 </section>
-</main>
 
-<div class="disclaimer">
-  PROJETO DEMONSTRATIVO — Studio Belle é uma marca fictícia. Serviços, preços, depoimentos, endereço e contato são ilustrativos.
-</div>
+<section class="contact-strip">
+  <span class="eyebrow">STUDIO BELLE</span>
+  <h2>Seu momento de cuidado merece atenção.</h2>
+  <a href="#agendamento" class="btn">AGENDAR AGORA</a>
+</section>
 
 <footer>
   <div class="container">
-    <p>© 2026 <strong>STUDIO BELLE</strong> · Projeto demonstrativo desenvolvido por Ferreira Soluções.</p>
+    <a href="#inicio" class="logo">STUDIO <span>BELLE.</span></a>
+    <p>© 2026 Studio Belle — Projeto demonstrativo desenvolvido pela Ferreira Soluções.</p>
+    <p class="disclaimer">Marca, serviços, preços e imagens ilustrativos. Não representa uma clínica real.</p>
+    <p><a href="#admin" id="adminLink">Área administrativa</a></p>
   </div>
 </footer>
+</div>
+
+<!-- PAINEL ADMINISTRATIVO -->
+<div id="adminArea" class="admin-area" hidden>
+  <header class="admin-top">
+    <div class="container admin-top-inner">
+      <a href="#" id="backToSite" class="logo">STUDIO <span>BELLE.</span></a>
+      <span>Painel administrativo privado</span>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <section id="loginPanel" class="login-box">
+      <span class="eyebrow">ÁREA RESTRITA</span>
+      <h1>Acesso administrativo</h1>
+      <p>Entre com sua conta autorizada.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminEmail">E-mail</label>
+          <input type="email" id="adminEmail" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="adminPassword">Senha</label>
+          <input type="password" id="adminPassword" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-dark" style="width:100%">ENTRAR NO PAINEL</button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="admin-dashboard" hidden>
+      <span class="eyebrow">GESTÃO DO STUDIO</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+        <h1>Painel administrativo</h1>
+        <button id="logoutButton" class="btn btn-dark">SAIR</button>
+      </div>
+      <p>Gerencie a agenda, os serviços e os horários do Studio Belle.</p>
+
+      <div class="stats">
+        <article class="stat"><span>Agendamentos na data</span><strong id="todayCount">0</strong></article>
+        <article class="stat"><span>Próximos agendamentos</span><strong id="upcomingCount">0</strong></article>
+        <article class="stat"><span>Serviços ativos</span><strong id="serviceCount">0</strong></article>
+      </div>
+
+      <section class="admin-card">
+        <h2>Agenda de atendimentos</h2>
+        <div class="field">
+          <label for="adminDate">Escolha a data</label>
+          <input type="date" id="adminDate">
+        </div>
+        <div id="appointmentList"><p class="empty">Carregando agenda...</p></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Gerenciar serviços</h2>
+        <form id="serviceForm" class="admin-form">
+          <input id="newServiceName" placeholder="Nome do serviço" maxlength="100" required>
+          <input id="newServicePrice" type="number" min="0" step="0.01" placeholder="Preço em R$" required>
+          <input id="newServiceDuration" type="number" min="15" max="480" step="15" placeholder="Duração em minutos" required>
+          <button class="btn btn-dark full">CADASTRAR SERVIÇO</button>
+        </form>
+        <div id="adminServiceList"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Horários de funcionamento</h2>
+        <form id="hoursForm" class="admin-form">
+          <select id="weekday" required>
+            <option value="1">Segunda-feira</option>
+            <option value="2">Terça-feira</option>
+            <option value="3">Quarta-feira</option>
+            <option value="4">Quinta-feira</option>
+            <option value="5">Sexta-feira</option>
+            <option value="6">Sábado</option>
+            <option value="0">Domingo</option>
+          </select>
+          <input id="openingTime" type="time" required>
+          <input id="closingTime" type="time" required>
+          <button class="btn btn-dark full">SALVAR HORÁRIO</button>
+        </form>
+        <div id="hoursList"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Bloquear horário</h2>
+        <form id="blockForm" class="admin-form">
+          <input type="date" id="blockDate" required>
+          <input type="time" id="blockStart" required>
+          <input type="time" id="blockEnd" required>
+          <input id="blockReason" maxlength="150" placeholder="Motivo (opcional)">
+          <button class="btn btn-dark full">BLOQUEAR HORÁRIO</button>
+        </form>
+        <div id="blockList"></div>
+      </section>
+    </section>
+  </main>
+</div>
 
 <script>
-const menu = document.getElementById('menu');
-const toggle = document.getElementById('menuToggle');
+/* =====================================================
+   CONFIGURAÇÃO DO SUPABASE
+   Preencha com a URL e a chave PUBLICÁVEL do projeto.
+   Nunca use a chave service_role neste arquivo.
+===================================================== */
 
-toggle.addEventListener('click', () => {
-  menu.classList.toggle('active');
-  toggle.textContent = menu.classList.contains('active') ? '×' : '☰';
-});
+const SUPABASE_URL = "COLE_A_URL_DO_SEU_PROJETO";
+const SUPABASE_ANON_KEY = "COLE_A_CHAVE_PUBLICAVEL_DO_SUPABASE";
 
-menu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    menu.classList.remove('active');
-    toggle.textContent = '☰';
+const configured =
+  SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("COLE_A_") &&
+  SUPABASE_ANON_KEY.length > 20 &&
+  !SUPABASE_ANON_KEY.includes("COLE_A_");
+
+const db = configured
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(element, text, type="") {
+  element.textContent = text;
+  element.className = "message " + type;
+}
+
+function localDate(date=new Date()) {
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function escapeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function money(value) {
+  return Number(value).toLocaleString("pt-BR",{
+    style:"currency",currency:"BRL"
   });
-});
-</script>
+}
 
+function timeLabel(value) {
+  return String(value || "").slice(0,5);
+}
+
+function setSiteMode(admin) {
+  $("publicSite").hidden=admin;
+  $("adminArea").hidden=!admin;
+  window.scrollTo(0,0);
+}
+
+$("menuButton").addEventListener("click",()=>{
+  $("navLinks").classList.toggle("open");
+});
+
+$("navLinks").querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>$("navLinks").classList.remove("open"));
+});
+
+$("adminLink").addEventListener("click",event=>{
+  event.preventDefault();
+  setSiteMode(true);
+  checkAdminSession();
+});
+
+$("backToSite").addEventListener("click",event=>{
+  event.preventDefault();
+  setSiteMode(false);
+});
+
+$("bookingDate").min=localDate();
+$("adminDate").value=localDate();
+$("blockDate").min=localDate();
+
+/* =====================================================
+   SERVIÇOS PÚBLICOS
+===================================================== */
+
+let services=[];
+
+async function loadServices() {
+  if(!db) {
+    $("serviceCards").innerHTML='<p class="empty">Configure a conexão com o Supabase para carregar os serviços.</p>';
+    $("serviceSelect").innerHTML='<option value="">Sistema aguardando configuração</option>';
+    return;
+  }
+
+  const {data,error}=await db.from("services")
+    .select("id,name,price,duration_minutes")
+    .eq("active",true)
+    .order("name");
+
+  if(error) {
+    $("serviceCards").textContent="Não foi possível carregar os serviços.";
+    return;
+  }
+
+  services=data || [];
+
+  $("serviceSelect").innerHTML='<option value="">Selecione um serviço</option>';
+
+  services.forEach(service=>{
+    const option=document.createElement("option");
+    option.value=service.id;
+    option.textContent=`${service.name} — ${money(service.price)}`;
+    $("serviceSelect").appendChild(option);
+  });
+
+  $("serviceCards").replaceChildren();
+
+  if(!services.length) {
+    $("serviceCards").innerHTML='<p class="empty">Nenhum serviço cadastrado no momento.</p>';
+    return;
+  }
+
+  const photos=[
+    "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
+  ];
+
+  services.forEach((service,index)=>{
+    const article=document.createElement("article");
+    article.className="service-card";
+
+    const img=document.createElement("img");
+    img.src=photos[index%photos.length];
+    img.alt=service.name;
+
+    const body=document.createElement("div");
+    body.className="service-body";
+
+    const category=document.createElement("small");
+    category.textContent="STUDIO BELLE";
+
+    const title=document.createElement("h3");
+    title.textContent=service.name;
+
+    const description=document.createElement("p");
+    description.textContent=`Duração aproximada: ${service.duration_minutes} minutos.`;
+
+    const price=document.createElement("div");
+    price.className="service-price";
+    price.textContent=money(service.price);
+
+    const link=document.createElement("a");
+    link.href="#agendamento";
+    link.className="btn btn-dark btn-small";
+    link.textContent="AGENDAR";
+    link.addEventListener("click",()=>{$("serviceSelect").value=service.id;loadAvailableTimes();});
+
+    body.append(category,title,description,price,link);
+    article.append(img,body);
+    $("serviceCards").append(article);
+  });
+}
+
+/* =====================================================
+   HORÁRIOS DISPONÍVEIS
+   O RPC deve devolver somente horários livres,
+   nunca nomes ou telefones de clientes.
+===================================================== */
+
+async function loadAvailableTimes() {
+  const select=$("timeSelect");
+  select.disabled=true;
+  select.innerHTML='<option value="">Consultando horários...</option>';
+
+  const serviceId=$("serviceSelect").value;
+  const date=$("bookingDate").value;
+
+  if(!serviceId || !date) {
+    select.innerHTML='<option value="">Selecione o serviço e a data</option>';
+    return;
+  }
+
+  if(!db) {
+    select.innerHTML='<option value="">Configure o banco de dados</option>';
+    return;
+  }
+
+  const {data,error}=await db.rpc("public_available_slots",{
+    p_service_id:serviceId,
+    p_date:date
+  });
+
+  if(error) {
+    select.innerHTML='<option value="">Não foi possível consultar os horários</option>';
+    return;
+  }
+
+  select.innerHTML='<option value="">Selecione um horário</option>';
+
+  (data || []).forEach(item=>{
+    const time=typeof item==="string" ? item : item.start_time;
+    if(!time) return;
+    const option=document.createElement("option");
+    option.value=time;
+    option.textContent=timeLabel(time);
+    select.appendChild(option);
+  });
+
+  if(!data || !data.length) {
+    select.innerHTML='<option value="">Nenhum horário disponível</option>';
+    return;
+  }
+
+  select.disabled=false;
+}
+
+$("serviceSelect").addEventListener("change",loadAvailableTimes);
+$("bookingDate").addEventListener("change",loadAvailableTimes);
+
+/* =====================================================
+   RESERVA
+   A função do banco valida novamente o horário,
+   evitando duas reservas simultâneas.
+===================================================== */
+
+$("bookingForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const message=$("bookingMessage");
+  const button=$("bookingButton");
+
+  if(!db) {
+    showMessage(message,"O sistema ainda não está conectado ao banco de dados.","error");
+    return;
+  }
+
+  const name=$("customerName").value.trim();
+  const phone=$("customerPhone").value.trim();
+  const service=$("serviceSelect").value;
+  const date=$("bookingDate").value;
+  const time=$("timeSelect").value;
+
+  if(name.length<2 || phone.length<8 || !service || !date || !time) {
+    showMessage(message,"Confira todos os campos antes de continuar.","error");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="PROCESSANDO...";
+  showMessage(message,"Verificando disponibilidade...");
+
+  const {error}=await db.rpc("book_appointment",{
+    p_service_id:service,
+    p_customer_name:name,
+    p_customer_phone:phone,
+    p_date:date,
+    p_start_time:time
+  });
+
+  button.disabled=false;
+  button.textContent="CONFIRMAR AGENDAMENTO";
+
+  if(error) {
+    showMessage(message,"Não foi possível confirmar. O horário pode ter sido reservado por outra pessoa. Consulte novamente.","error");
+    await loadAvailableTimes();
+    return;
+  }
+
+  showMessage(message,"Agendamento confirmado! Seu horário foi registrado com sucesso.","success");
+  $("bookingForm").reset();
+  $("bookingDate").min=localDate();
+  $("timeSelect").innerHTML='<option value="">Selecione o serviço e a data</option>';
+  $("timeSelect").disabled=true;
+});
+
+/* =====================================================
+   LOGIN ADMINISTRATIVO
+===================================================== */
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!db) {
+    showMessage($("loginMessage"),"Configure primeiro a conexão com o Supabase.","error");
+    return;
+  }
+
+  showMessage($("loginMessage"),"Verificando acesso...");
+
+  const {error}=await db.auth.signInWithPassword({
+    email:$("adminEmail").value.trim(),
+    password:$("adminPassword").value
+  });
+
+  if(error) {
+    showMessage($("loginMessage"),"E-mail ou senha inválidos.","error");
+    return;
+  }
+
+  const {data,isError}=await verifyAdmin();
+
+  if(!data || isError) {
+    await db.auth.signOut();
+    showMessage($("loginMessage"),"Esta conta não possui autorização administrativa.","error");
+    return;
+  }
+
+  showDashboard();
+});
+
+async function verifyAdmin() {
+  const {data,error}=await db.rpc("is_admin");
+  return {data:data===true,isError:!!error};
+}
+
+async function checkAdminSession() {
+  if(!db) {
+    showMessage($("loginMessage"),"Configure a conexão com o Supabase.","error");
+    return;
+  }
+
+  const {data}=await db.auth.getSession();
+
+  if(!data.session) {
+    $("loginPanel").hidden=false;
+    $("dashboard").hidden=true;
+    return;
+  }
+
+  const result=await verifyAdmin();
+
+  if(!result.data || result.isError) {
+    await db.auth.signOut();
+    $("loginPanel").hidden=false;
+    $("dashboard").hidden=true;
+    showMessage($("loginMessage"),"Conta sem permissão administrativa.","error");
+    return;
+  }
+
+  showDashboard();
+}
+
+function showDashboard() {
+  $("loginPanel").hidden=true;
+  $("dashboard").hidden=false;
+  loadDashboard();
+}
+
+$("logoutButton").addEventListener("click",async()=>{
+  if(db) await db.auth.signOut();
+  $("dashboard").hidden=true;
+  $("loginPanel").hidden=false;
+  $("loginForm").reset();
+  setSiteMode(true);
+});
+
+/* =====================================================
+   PAINEL: AGENDAMENTOS
+   A função RPC deve permitir consulta somente ao admin.
+===================================================== */
+
+async function loadAppointments() {
+  const date=$("adminDate").value || localDate();
+  $("adminDate").value=date;
+
+  const {data,error}=await db.rpc("admin_list_appointments",{
+    p_date:date
+  });
+
+  const list=$("appointmentList");
+  list.replaceChildren();
+
+  if(error) {
+    list.textContent="Não foi possível carregar a agenda. Verifique a função administrativa no banco.";
+    return;
+  }
+
+  const appointments=data || [];
+  $("todayCount").textContent=appointments.filter(a=>a.status==="confirmed").length;
+
+  if(!appointments.length) {
+    list.innerHTML='<p class="empty">Nenhum agendamento para esta data.</p>';
+  }
+
+  appointments.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="appointment";
+
+    const info=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=`${timeLabel(item.start_time)} — ${item.customer_name}`;
+    const details=document.createElement("p");
+    details.textContent=`${item.service_name || "Serviço"} · ${item.customer_phone || "Telefone não informado"}`;
+
+    const status=document.createElement("span");
+    status.className="status "+item.status;
+    status.textContent=item.status==="confirmed"?"Confirmado":item.status==="cancelled"?"Cancelado":"Concluído";
+
+    info.append(title,details,status);
+
+    const actions=document.createElement("div");
+    actions.className="appointment-actions";
+
+    if(item.status==="confirmed") {
+      const cancel=document.createElement("button");
+      cancel.className="btn btn-danger btn-small";
+      cancel.textContent="Cancelar";
+      cancel.addEventListener("click",()=>updateAppointment(item.id,"cancelled"));
+
+      const complete=document.createElement("button");
+      complete.className="btn btn-small";
+      complete.textContent="Concluir";
+      complete.addEventListener("click",()=>updateAppointment(item.id,"completed"));
+
+      actions.append(cancel,complete);
+    }
+
+    card.append(info,actions);
+    list.append(card);
+  });
+
+  const {data:upcoming,error:upcomingError}=await db.rpc("admin_count_upcoming");
+  $("upcomingCount").textContent=upcomingError?"—":(upcoming ?? 0);
+}
+
+async function updateAppointment(id,status) {
+  const {error}=await db.rpc("admin_update_appointment",{
+    p_appointment_id:id,
+    p_status:status
+  });
+
+  if(error) {
+    alert("Não foi possível atualizar o agendamento.");
+    return;
+  }
+
+  await loadDashboard();
+}
+
+$("adminDate").addEventListener("change",loadAppointments);
+
+/* =====================================================
+   PAINEL: SERVIÇOS
+===================================================== */
+
+async function loadAdminServices() {
+  const {data,error}=await db.rpc("admin_list_services");
+
+  if(error) {
+    $("adminServiceList").textContent="Não foi possível carregar os serviços.";
+    return;
+  }
+
+  const list=$("adminServiceList");
+  list.replaceChildren();
+
+  const rows=data || [];
+  $("serviceCount").textContent=rows.filter(s=>s.active).length;
+
+  rows.forEach(service=>{
+    const row=document.createElement("article");
+    row.className="appointment";
+
+    const info=document.createElement("div");
+    const name=document.createElement("strong");
+    name.textContent=service.name;
+    const detail=document.createElement("p");
+    detail.textContent=`${money(service.price)} · ${service.duration_minutes} minutos · ${service.active?"Ativo":"Inativo"}`;
+    info.append(name,detail);
+
+    const button=document.createElement("button");
+    button.className="btn btn-small";
+    button.textContent=service.active?"Desativar":"Ativar";
+    button.addEventListener("click",async()=>{
+      const {error}=await db.rpc("admin_toggle_service",{
+        p_service_id:service.id,
+        p_active:!service.active
+      });
+      if(error){alert("Não foi possível alterar o serviço.");return;}
+      await loadDashboard();
+    });
+
+    row.append(info,button);
+    list.append(row);
+  });
+}
+
+$("serviceForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const name=$("newServiceName").value.trim();
+  const price=Number($("newServicePrice").value);
+  const duration=Number($("newServiceDuration").value);
+
+  const {error}=await db.rpc("admin_create_service",{
+    p_name:name,
+    p_price:price,
+    p_duration:duration
+  });
+
+  if(error) {
+    alert("Não foi possível cadastrar. Confira os dados.");
+    return;
+  }
+
+  event.target.reset();
+  await loadDashboard();
+});
+
+/* =====================================================
+   PAINEL: HORÁRIOS DE FUNCIONAMENTO
+===================================================== */
+
+async function loadHours() {
+  const {data,error}=await db.rpc("admin_list_business_hours");
+  const list=$("hoursList");
+  list.replaceChildren();
+
+  if(error) {
+    list.textContent="Não foi possível carregar os horários.";
+    return;
+  }
+
+  const names=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+
+  (data || []).forEach(item=>{
+    const row=document.createElement("div");
+    row.className="appointment";
+    const text=document.createElement("strong");
+    text.textContent=`${names[item.weekday]}: ${item.active ? timeLabel(item.opening_time)+" – "+timeLabel(item.closing_time) : "Fechado"}`;
+    row.append(text);
+    list.append(row);
+  });
+}
+
+$("hoursForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const {error}=await db.rpc("admin_set_business_hours",{
+    p_weekday:Number($("weekday").value),
+    p_opening:$("openingTime").value,
+    p_closing:$("closingTime").value
+  });
+
+  if(error) {
+    alert("Não foi possível salvar. Confira os horários.");
+    return;
+  }
+
+  event.target.reset();
+  await loadHours();
+});
+
+/* =====================================================
+   PAINEL: BLOQUEIOS
+===================================================== */
+
+async function loadBlocks() {
+  const {data,error}=await db.rpc("admin_list_blocks");
+  const list=$("blockList");
+  list.replaceChildren();
+
+  if(error) {
+    list.textContent="Não foi possível carregar os bloqueios.";
+    return;
+  }
+
+  (data || []).forEach(block=>{
+    const row=document.createElement("article");
+    row.className="appointment";
+
+    const info=document.createElement("strong");
+    info.textContent=`${block.block_date} · ${timeLabel(block.start_time)} – ${timeLabel(block.end_time)} · ${block.reason || "Bloqueado"}`;
+
+    const remove=document.createElement("button");
+    remove.className="btn btn-danger btn-small";
+    remove.textContent="Remover bloqueio";
+    remove.addEventListener("click",async()=>{
+      const {error}=await db.rpc("admin_delete_block",{
+        p_block_id:block.id
+      });
+      if(error){alert("Não foi possível remover o bloqueio.");return;}
+      await loadBlocks();
+    });
+
+    row.append(info,remove);
+    list.append(row);
+  });
+}
+
+$("blockForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const {error}=await db.rpc("admin_create_block",{
+    p_date:$("blockDate").value,
+    p_start:$("blockStart").value,
+    p_end:$("blockEnd").value,
+    p_reason:$("blockReason").value.trim()
+  });
+
+  if(error) {
+    alert("Não foi possível bloquear. Verifique se já existe reserva nesse período.");
+    return;
+  }
+
+  event.target.reset();
+  await loadBlocks();
+});
+
+/* =====================================================
+   CARREGAMENTO DO PAINEL
+===================================================== */
+
+async function loadDashboard() {
+  await Promise.all([
+    loadAppointments(),
+    loadAdminServices(),
+    loadHours(),
+    loadBlocks()
+  ]);
+}
+
+/* INICIALIZAÇÃO */
+if(configured) {
+  loadServices();
+} else {
+  $("serviceCards").innerHTML='<p class="empty">O site está pronto para receber a configuração do Supabase.</p>';
+  $("serviceSelect").innerHTML='<option value="">Aguardando configuração</option>';
+  $("timeSelect").innerHTML='<option value="">Aguardando configuração</option>';
+}
+</script>
 </body>
 </html>
 
